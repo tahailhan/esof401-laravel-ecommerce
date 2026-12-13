@@ -1,0 +1,22 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+  external_labels:
+    student: "Taha İLHAN"
+    student_id: "20222022391"
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: "laravel-ecommerce"
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["app:80"]
+        labels:
+          service: "laravel-ecommerce"
+          env: "production"
+
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]

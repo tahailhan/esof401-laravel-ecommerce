@@ -1,0 +1,33 @@
+groups:
+  - name: laravel_ecommerce_alerts
+    interval: 5s
+    rules:
+      - alert: LaravelAppDown
+        expr: up{job="laravel-ecommerce"} == 0
+        for: 15s
+        labels:
+          severity: critical
+          student_id: "20222022391"
+        annotations:
+          summary: "Laravel E-Commerce application is unreachable"
+          description: "Prometheus failed to scrape /metrics from laravel-ecommerce for more than 15 seconds."
+
+      - alert: HighHttp5xxErrorRate
+        expr: sum(rate(http_request_errors_total{status=~"5.."}[2m])) > 0.02
+        for: 10s
+        labels:
+          severity: critical
+          student_id: "20222022391"
+        annotations:
+          summary: "Elevated HTTP 5xx error rate detected (Taha İLHAN - 20222022391)"
+          description: "The Laravel E-Commerce service is emitting HTTP 5xx server errors above threshold."
+
+      - alert: HighP95ResponseLatency
+        expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[2m])) by (le)) > 0.25
+        for: 15s
+        labels:
+          severity: warning
+          student_id: "20222022391"
+        annotations:
+          summary: "High p95 response latency on Laravel E-Commerce"
+          description: "95th percentile HTTP response latency exceeded 250ms over the last 2 minutes."
