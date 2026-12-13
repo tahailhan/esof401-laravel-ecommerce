@@ -30,7 +30,7 @@ test('products api returns seeded e-commerce catalog', function () {
 
     $response->assertStatus(200)
         ->assertJsonPath('service', 'laravel-ecommerce')
-        ->assertJsonPath('count', 6);
+        ->assertJsonPath('count', 8);
 });
 
 test('missing product returns 404 and records client error metric', function () {

@@ -109,9 +109,9 @@
 
 <div class="glass-card">
     <div class="text-center mb-4">
-        <i class="bi bi-hexagon-half brand-icon"></i>
-        <h3 class="fw-bold mb-1">Admin Portal</h3>
-        <p class="text-white-50 small">Secure Access Control</p>
+        <i class="bi bi-lightning-charge-fill brand-icon"></i>
+        <h3 class="fw-bold mb-1">Electro Sign In</h3>
+        <p class="text-white-50 small">Customer &amp; Administrator Access</p>
     </div>
 
     @if($errors->any())
@@ -148,8 +148,15 @@
 
     </form>
 
-    <div class="text-center mt-4">
-        <small class="text-white-50">Laravel Multi-Role System &copy; {{ date('Y') }}</small>
+    <div class="mt-3 p-3 rounded-3 small" style="background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);">
+        <div class="fw-semibold text-white mb-1">Demo Accounts</div>
+        <div class="text-white-50">Customer: <code>user@mysite.com</code> / <code>user123</code></div>
+        <div class="text-white-50">Admin: <code>admin@mysite.com</code> / <code>admin123</code></div>
+    </div>
+
+    <div class="text-center mt-4 d-flex justify-content-between align-items-center small">
+        <a href="{{ route('home') }}" class="text-info text-decoration-none">&larr; Back to Store</a>
+        <span class="text-white-50">Electro Store &copy; {{ date('Y') }}</span>
     </div>
 </div>
 

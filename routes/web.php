@@ -19,7 +19,9 @@ Route::get('/api/simulate-slow', [ObservabilityController::class, 'simulateSlow'
 Route::get('/api/simulate-error', [ObservabilityController::class, 'simulateError'])->name('api.simulate.error');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
+Route::get('/shop', [HomeController::class, 'shop'])->name('shop');
 Route::get('/product/{id}', [HomeController::class, 'productDetail'])->name('product.detail');
+Route::post('/contact', [HomeController::class, 'submitContact'])->name('contact.submit');
 
 Route::controller(AuthController::class)->group(function () {
     Route::get('/login', 'loginForm')->name('login');

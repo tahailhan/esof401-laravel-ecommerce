@@ -44,7 +44,7 @@ cd esof401-laravel-ecommerce
 docker compose up --build -d
 ```
 
-On first startup, the application container automatically waits for MySQL, runs Laravel database migrations, and seeds demo accounts and 6 sample products.
+On first startup, the application container automatically waits for MySQL, runs Laravel database migrations, and seeds demo accounts and 8 sample products across 4 categories.
 
 ### 2. Verify services
 

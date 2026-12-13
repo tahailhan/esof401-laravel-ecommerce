@@ -14,8 +14,8 @@ return new class extends Migration
     {
         Schema::create('contacts', function (Blueprint $table) {
             $table->id();
-            $table->string('name', 20);
-            $table->string('email', 20);
+            $table->string('name', 120);
+            $table->string('email', 120);
             $table->string('phone', 50)->nullable();
             $table->string('project', 100)->nullable();
             $table->string('subject', 150);
