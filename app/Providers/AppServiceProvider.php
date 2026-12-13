@@ -2,9 +2,12 @@
 
 namespace App\Providers;
 
-use Illuminate\Support\ServiceProvider;
-use Illuminate\Support\Facades\View;
 use App\Models\Category;
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\View;
+use Illuminate\Support\ServiceProvider;
+use Throwable;
+
 class AppServiceProvider extends ServiceProvider
 {
     /**
@@ -20,6 +23,14 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        View::share('categories', Category::all());
+        View::composer('*', function ($view): void {
+            try {
+                $categories = Schema::hasTable('categories') ? Category::all() : collect();
+            } catch (Throwable) {
+                $categories = collect();
+            }
+
+            $view->with('categories', $categories);
+        });
     }
 }

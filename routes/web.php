@@ -3,6 +3,7 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\CartController;
+use App\Http\Controllers\ObservabilityController;
 use App\Http\Controllers\OrderController;
 use App\Http\Controllers\Admin\AdminHomeController;
 use App\Http\Controllers\Admin\AdminProductController;
@@ -10,7 +11,12 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\AdminUserController;
 use Illuminate\Support\Facades\Route;
 
-
+// Observability & JSON API Endpoints
+Route::get('/health', [ObservabilityController::class, 'health'])->name('health');
+Route::get('/metrics', [ObservabilityController::class, 'metrics'])->name('metrics');
+Route::get('/api/products', [ObservabilityController::class, 'productsApi'])->name('api.products');
+Route::get('/api/simulate-slow', [ObservabilityController::class, 'simulateSlow'])->name('api.simulate.slow');
+Route::get('/api/simulate-error', [ObservabilityController::class, 'simulateError'])->name('api.simulate.error');
 
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/product/{id}', [HomeController::class, 'productDetail'])->name('product.detail');

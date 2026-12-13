@@ -11,15 +11,18 @@ class UserSeeder extends Seeder
 {
     public function run(): void
     {
+        $userRole = Role::firstOrCreate(
+            ['name' => 'user'],
+            ['description' => 'Standard Customer']
+        );
+
         $normalUser = User::updateOrCreate(
             ['email' => 'user@mysite.com'],
             [
-                'name' => 'Standart Müşteri',
-                'password' => Hash::make('12345'),
+                'name' => 'Demo Customer',
+                'password' => Hash::make(env('SEED_USER_PASSWORD', 'user123')),
             ]
         );
-
-        $userRole = Role::where('name', 'user')->first();
 
         $normalUser->roles()->syncWithoutDetaching([
             $userRole->id,

@@ -93,10 +93,10 @@
     <div class="container">
         <div class="row g-4 align-items-center">
             <div class="col-md-6 text-center text-md-start mb-md-0">
-                <span class="text-white"><a href="#" class="border-bottom text-white"><i class="fas fa-copyright text-light me-2"></i>Electro Site</a>, All right reserved.</span>
+                <span class="text-white"><a href="#" class="border-bottom text-white"><i class="fas fa-copyright text-light me-2"></i>Electro E-Commerce</a> · Taha İLHAN (20222022391)</span>
             </div>
             <div class="col-md-6 text-center text-md-end text-white">
-                Designed By <a class="border-bottom text-white" href="#">HTML Codex</a>.
+                Software Deployment &amp; Maintenance — Istanbul Nisantasi University
             </div>
         </div>
     </div>

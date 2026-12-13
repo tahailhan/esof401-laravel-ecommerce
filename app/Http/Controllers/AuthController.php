@@ -4,12 +4,13 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Log;
 
 class AuthController extends Controller
 {
     public function loginForm()
     {
-        return view('login'); // Birazdan bu blade dosyasını oluşturacağız
+        return view('login');
     }
 
     public function login(Request $request)
@@ -23,6 +24,7 @@ class AuthController extends Controller
 
         if (Auth::attempt($credentials, $request->filled('remember'))) {
             $request->session()->regenerate();
+            Log::info('User login succeeded', ['email' => $request->email]);
 
             if (Auth::user()->hasRole('admin')) {
                 return redirect()->intended(route('admin.product.index'));
@@ -30,6 +32,8 @@ class AuthController extends Controller
 
             return redirect()->intended('/');
         }
+
+        Log::warning('Failed login attempt', ['email' => $request->email]);
 
         return back()->withErrors([
             'email' => 'Invalid email or password.',

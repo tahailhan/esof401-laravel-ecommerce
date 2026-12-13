@@ -14,16 +14,22 @@ class AdminUserSeeder extends Seeder
      */
     public function run(): void
     {
+        $adminRole = Role::firstOrCreate(
+            ['name' => 'admin'],
+            ['description' => 'System Administrator']
+        );
+        $userRole = Role::firstOrCreate(
+            ['name' => 'user'],
+            ['description' => 'Standard Customer']
+        );
+
         $adminUser = User::updateOrCreate(
             ['email' => 'admin@mysite.com'],
             [
-                'name' => 'Admin User',
-                'password' => Hash::make('12345'),
+                'name' => 'Taha İLHAN (Admin)',
+                'password' => Hash::make(env('SEED_ADMIN_PASSWORD', 'admin123')),
             ]
         );
-
-        $adminRole = Role::where('name', 'admin')->first(); // [cite: 9, 365]
-        $userRole = Role::where('name', 'user')->first(); // [cite: 9, 366]
 
         $adminUser->roles()->syncWithoutDetaching([
             $adminRole->id,

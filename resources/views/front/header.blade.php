@@ -8,8 +8,8 @@
             </div>
         </div>
         <div class="col-lg-4 text-center d-flex align-items-center justify-content-center">
-            <small class="text-dark">Call Us:</small>
-            <a href="#" class="text-muted">(+012) 1234 567890</a>
+            <small class="text-dark fw-semibold">Taha İLHAN (20222022391)</small>
+            <a href="{{ route('health') }}" class="text-primary ms-2"><small>/health</small></a>
         </div>
 
         <div class="col-lg-4 text-center text-lg-end">

@@ -54,8 +54,29 @@ return [
 
         'stack' => [
             'driver' => 'stack',
-            'channels' => explode(',', (string) env('LOG_STACK', 'single')),
+            'channels' => explode(',', (string) env('LOG_STACK', 'json_stderr,json_file')),
             'ignore_exceptions' => false,
+        ],
+
+        'json_stderr' => [
+            'driver' => 'monolog',
+            'level' => env('LOG_LEVEL', 'info'),
+            'handler' => StreamHandler::class,
+            'handler_with' => [
+                'stream' => 'php://stderr',
+            ],
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+            'tap' => [App\Logging\StudentContextTap::class],
+            'processors' => [PsrLogMessageProcessor::class],
+        ],
+
+        'json_file' => [
+            'driver' => 'single',
+            'path' => storage_path('logs/laravel.json.log'),
+            'level' => env('LOG_LEVEL', 'info'),
+            'formatter' => Monolog\Formatter\JsonFormatter::class,
+            'tap' => [App\Logging\StudentContextTap::class],
+            'replace_placeholders' => true,
         ],
 
         'single' => [
