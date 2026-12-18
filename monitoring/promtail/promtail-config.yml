@@ -17,7 +17,6 @@ scrape_configs:
           job: laravel-ecommerce
           service: laravel-ecommerce
           student: "Taha İLHAN"
-          student_id: "20222022391"
           __path__: /var/log/laravel/laravel.json.log
     pipeline_stages:
       - json:

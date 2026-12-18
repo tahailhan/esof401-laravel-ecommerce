@@ -142,7 +142,7 @@
   "time": { "from": "now-15m", "to": "now" },
   "timepicker": {},
   "timezone": "browser",
-  "title": "Taha İLHAN (20222022391) — Laravel E-Commerce Observability",
+  "title": "Taha İLHAN — Laravel E-Commerce Observability",
   "uid": "laravel-ecommerce-observability",
   "version": 1
 }

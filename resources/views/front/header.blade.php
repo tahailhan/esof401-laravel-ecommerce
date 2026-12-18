@@ -6,7 +6,7 @@
             <a href="{{ url('/#contact') }}" class="d-none d-md-inline">Support</a>
         </div>
         <div class="d-flex align-items-center gap-3">
-            <span class="fw-semibold text-white">Taha İLHAN (20222022391)</span>
+            <span class="fw-semibold text-white">Taha İLHAN</span>
             <a href="{{ route('health') }}" class="status-pill" title="Live application health check">
                 <span class="status-dot"></span> System Healthy
             </a>

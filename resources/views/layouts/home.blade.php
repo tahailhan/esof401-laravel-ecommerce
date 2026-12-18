@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <title>@yield('title', 'Electro Store — Taha İLHAN (20222022391)')</title>
+    <title>@yield('title', 'Electro Store — Taha İLHAN')</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Modern electronics e-commerce storefront for laptops, smartphones, audio gear, and 4K workstations.">
 

@@ -18,7 +18,6 @@ test('health endpoint returns ok status and student metadata', function () {
             'status' => 'ok',
             'service' => 'laravel-ecommerce',
             'student' => 'Taha İLHAN',
-            'student_id' => '20222022391',
             'database' => 'connected',
         ]);
 });
@@ -48,7 +47,7 @@ test('simulate error endpoint returns 500 and increments Prometheus counters', f
 
     $metrics = $this->get('/metrics');
     $metrics->assertStatus(200);
-    $metrics->assertSee('app_info{service="laravel-ecommerce",student="Taha İLHAN",student_id="20222022391"} 1', false);
+    $metrics->assertSee('app_info{service="laravel-ecommerce",student="Taha İLHAN"} 1', false);
     $metrics->assertSee('http_requests_total{method="GET",route="/api/simulate-error",status="500"} 1', false);
     $metrics->assertSee('http_request_errors_total{method="GET",route="/api/simulate-error",status="500"} 1', false);
     $metrics->assertSee('http_request_duration_seconds_count{route="/api/simulate-error"} 1', false);

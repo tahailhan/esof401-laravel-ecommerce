@@ -52,7 +52,7 @@ class MetricsStore
 
         $lines[] = '# HELP app_info Application and student metadata.';
         $lines[] = '# TYPE app_info gauge';
-        $lines[] = 'app_info{service="laravel-ecommerce",student="Taha İLHAN",student_id="20222022391"} 1';
+        $lines[] = 'app_info{service="laravel-ecommerce",student="Taha İLHAN"} 1';
 
         $lines[] = '# HELP http_requests_total Total number of HTTP requests handled by the Laravel application.';
         $lines[] = '# TYPE http_requests_total counter';

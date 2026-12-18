@@ -34,7 +34,6 @@ class ObservabilityController extends Controller
             'status' => $httpCode === 200 ? 'ok' : 'degraded',
             'service' => 'laravel-ecommerce',
             'student' => 'Taha İLHAN',
-            'student_id' => '20222022391',
             'department' => 'Software Engineering',
             'database' => $dbStatus,
             'timestamp' => now()->toIso8601String(),
@@ -60,7 +59,7 @@ class ObservabilityController extends Controller
 
         return response()->json([
             'service' => 'laravel-ecommerce',
-            'student' => 'Taha İLHAN (20222022391)',
+            'student' => 'Taha İLHAN',
             'count' => $products->count(),
             'data' => $products,
         ]);

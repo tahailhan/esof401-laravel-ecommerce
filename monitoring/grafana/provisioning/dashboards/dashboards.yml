@@ -3,7 +3,7 @@ apiVersion: 1
 providers:
   - name: "Application Dashboards"
     orgId: 1
-    folder: "Taha İLHAN (20222022391)"
+    folder: "Laravel E-Commerce Observability"
     type: file
     disableDeletion: false
     updateIntervalSeconds: 15

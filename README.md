@@ -1,7 +1,6 @@
 # From Code to Production: Laravel E-Commerce Observability Stack
 
-**Student:** Taha İLHAN  
-**Student ID:** 20222022391  
+**Author:** Taha İlhan  
 **Department:** Software Engineering  
 **Course:** Software Deployment & Maintenance (Istanbul Nisantasi University, 2026–27)
 
@@ -70,7 +69,7 @@ chmod +x scripts/generate_traffic.sh
 | **Prometheus Metrics & Alerts** | http://localhost:9090 | — |
 | **Grafana Dashboard & Loki Logs** | http://localhost:3000 | `admin` / `grafana_admin` (override via `GRAFANA_ADMIN_PASSWORD`) |
 
-In Grafana, the pre-provisioned dashboard **`Taha İLHAN (20222022391) — Laravel E-Commerce Observability`** opens automatically as the home dashboard. To filter logs by severity in **Explore -> Loki**, run:
+In Grafana, the pre-provisioned dashboard **`Taha İLHAN — Laravel E-Commerce Observability`** opens automatically as the home dashboard. To filter logs by severity in **Explore -> Loki**, run:
 - All logs: `{job="laravel-ecommerce"}`
 - Errors only: `{job="laravel-ecommerce", level="ERROR"}`
 - Warnings only: `{job="laravel-ecommerce", level="WARNING"}`

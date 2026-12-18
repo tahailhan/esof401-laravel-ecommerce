@@ -17,7 +17,6 @@ class StudentContextTap
                 return $record->with(extra: array_merge($record->extra, [
                     'service' => config('app.name', 'laravel-ecommerce'),
                     'student' => 'Taha İLHAN',
-                    'student_id' => '20222022391',
                 ]));
             });
         }

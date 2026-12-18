@@ -47,7 +47,7 @@
         </div>
 
         <div class="footer-bottom pt-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
-            <span>&copy; {{ date('Y') }} Electro E-Commerce &middot; Taha İLHAN (20222022391)</span>
+            <span>&copy; {{ date('Y') }} Electro E-Commerce &middot; Taha İLHAN</span>
             <span>Software Deployment &amp; Maintenance &mdash; Software Engineering</span>
         </div>
     </div>

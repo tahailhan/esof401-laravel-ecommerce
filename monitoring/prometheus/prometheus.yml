@@ -3,7 +3,6 @@ global:
   evaluation_interval: 5s
   external_labels:
     student: "Taha İLHAN"
-    student_id: "20222022391"
 
 rule_files:
   - /etc/prometheus/alerts.yml

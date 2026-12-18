@@ -1,6 +1,6 @@
 @extends('layouts.home')
 
-@section('title', 'Electro Store — Precision Electronics | Taha İLHAN (20222022391)')
+@section('title', 'Electro Store — Precision Electronics | Taha İLHAN')
 
 @section('content')
     @if($heroProduct)
